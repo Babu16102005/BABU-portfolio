@@ -19,21 +19,25 @@ class AppState:
 state = AppState()
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
+def load_bio_content() -> str:
     data_dir = os.path.join(os.path.dirname(__file__), "data")
+    all_text = ""
     if os.path.exists(data_dir):
         txt_files = glob.glob(os.path.join(data_dir, "*.txt"))
-        all_text = ""
         for file_path in txt_files:
             try:
                 with open(file_path, "r", encoding="utf-8") as f:
                     all_text += f.read() + "\n\n"
             except Exception as e:
                 print(f"Error reading {file_path}: {e}")
-        state.bio_content = all_text.strip()
+    return all_text.strip()
 
-    print(f"Startup complete. Bio loaded: {len(state.bio_content)} chars.")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    state.bio_content = load_bio_content()
+
+    print(f"Startup complete. Bio loaded: {len(state.bio_content)} chars.", flush=True)
     yield
 
 
@@ -47,12 +51,29 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://integrate.api.nvidia.com/v1")
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://opencode.ai/zen/v1")
+
+
+def is_responses_model(model: str) -> bool:
+    m = (model or "").lower()
+    return m.startswith(("muse-spark", "gpt-", "grok-"))
+
+
+def extract_responses_text(result: dict) -> Optional[str]:
+    # Preferred: aggregated field if gateway provides it
+    if isinstance(result.get("output_text"), str) and result["output_text"].strip():
+        return result["output_text"]
+    for item in result.get("output", []) or []:
+        if item.get("type") == "message":
+            for part in item.get("content", []) or []:
+                if part.get("type") == "output_text" and part.get("text"):
+                    return part["text"]
+    return None
 
 
 class ChatRequest(BaseModel):
     message: str
-    model: Optional[str] = "meta/llama-3.1-8b-instruct"
+    model: Optional[str] = "muse-spark-1.2-contributor-free"
 
 
 @app.get("/")
@@ -60,8 +81,15 @@ async def health_check():
     return {
         "status": "online",
         "bio_loaded": len(state.bio_content) > 0,
+        "bio_chars": len(state.bio_content),
         "api_key_configured": os.getenv("LLM_API_KEY") is not None,
     }
+
+
+@app.post("/reload")
+async def reload_bio():
+    state.bio_content = load_bio_content()
+    return {"reloaded": True, "bio_chars": len(state.bio_content)}
 
 
 @app.post("/chat")
@@ -96,6 +124,38 @@ MY BACKGROUND:
 
     async with httpx.AsyncClient() as client:
         try:
+            if is_responses_model(request.model or ""):
+                response = await client.post(
+                    f"{LLM_BASE_URL}/responses",
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": request.model,
+                        "instructions": system_prompt,
+                        "input": [{"role": "user", "content": request.message}],
+                        "temperature": 0.7,
+                        "max_output_tokens": 1500,
+                    },
+                    timeout=90.0,
+                )
+
+                if response.status_code != 200:
+                    error_detail = response.text
+                    print(f"LLM Error ({response.status_code}): {error_detail}")
+                    raise HTTPException(
+                        status_code=response.status_code,
+                        detail=f"AI service error: {error_detail}",
+                    )
+
+                result = response.json()
+                answer = extract_responses_text(result)
+                if not answer:
+                    print(f"Unexpected responses format: {result}")
+                    raise HTTPException(status_code=500, detail="Invalid response from AI.")
+                return {"answer": answer}
+
             response = await client.post(
                 f"{LLM_BASE_URL}/chat/completions",
                 headers={

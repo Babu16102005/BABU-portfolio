@@ -1,90 +1,87 @@
 ==================================================
 IDENTITY
 ==================================================
-Name: Babu B  
-Role: Full Stack Developer | Software Engineer Intern  
-Location: Tamil Nadu, India  
-Email: babusanthosh6381@gmail.com  
-Phone: 6381837277  
-Portfolio: https://babu16101005.netlify.app/  
-LinkedIn: babu-b-395608299  
-GitHub: Babu16102005  
-LeetCode: babusanthosh6381  
-HackerRank: babusanthosh6381  
+Name: Babu B
+Role: Full Stack Developer | Software Engineer Intern
+Location: Tamil Nadu, India
+Email: babusanthosh6381@gmail.com
+Phone: 6381837277
+Portfolio: https://babu16101005.netlify.app/
+LinkedIn: babu-b-395608299
+GitHub: Babu16102005
+LeetCode: babusanthosh6381
+HackerRank: babusanthosh6381
 
 --------------------------------------------------
 
 ==================================================
 ABOUT / PROFESSIONAL SUMMARY
 ==================================================
-Full Stack Developer skilled in Java, Spring Boot, React.js, and SQL, currently working as an SDE Intern at MUA Technologies Pvt Ltd. Strong in REST APIs, OOP, and data structures. AI-powered developer focused on building efficient solutions faster through smart automation.
+Full Stack Developer and Software Engineer Intern passionate about building modern software and AI-powered applications. He has practical experience working at MUA Technologies Pvt Ltd and is currently working as an intern at CODE WILD TECH.
 
-He has hands-on experience with technologies such as React.js, FastAPI, Spring Boot, Java, and Python, along with database systems like PostgreSQL and Firebase. His work focuses on designing efficient backend APIs, creating responsive user interfaces, and integrating AI services into applications.
+He has hands-on experience with Java, SQL, Python, React.js, Spring Boot, FastAPI, REST APIs, PostgreSQL, Firebase, Supabase, Git, Docker, and Appwrite. His work focuses on full-stack application development, backend services, database integration, deployment workflows, and AI-powered applications.
 
-Currently working as a Software Development Engineer (SDE) Intern at MUA Technologies Pvt Ltd, Babu contributes to backend engineering, cloud-based workflows, and application deployment processes.
-
-He has a strong interest in Generative AI, Retrieval-Augmented Generation (RAG), and AI-driven applications. His goal is to build intelligent systems that solve real-world problems and enhance user experiences.
+He has practical experience with Generative AI application development, including RAG, LangChain, LangGraph, and LLM API integration.
 
 --------------------------------------------------
 
 ==================================================
 CORE SKILLS & EXPERTISE
 ==================================================
-- Full Stack Web Development  
-- AI Application Development  
-- REST API Design & Integration  
-- Backend Development (FastAPI, Spring Boot)  
-- Frontend Development (React.js)  
-- Database Management (SQL & NoSQL)  
-- AI Chatbot Development  
-- RAG (Retrieval-Augmented Generation) Systems  
-- Prompt Engineering  
-- Problem Solving & Data Structures  
-
---------------------------------------------------
+- Full Stack Web Development
+- AI Application Development
+- REST API Design & Integration
+- Backend Development (FastAPI, Spring Boot)
+- Frontend Development (React.js)
+- Database Management
+- RAG (Retrieval-Augmented Generation)
+- LangChain & LangGraph
+- LLM API Integration
+- Problem Solving & Data Structures
 
 ==================================================
 TECHNICAL SKILLS
 ==================================================
 
 Programming Languages:
-- Java  
-- JavaScript  
-- Python  
+- Java
+- SQL
+- Python
 
 Frontend Technologies:
-- HTML5  
-- CSS3  
-- React.js  
+- HTML5
+- CSS3
+- JavaScript
+- React.js
 
 Backend Technologies:
-- FastAPI  
-- Spring Boot  
-- RESTful APIs  
+- Spring Boot
+- FastAPI
+- REST APIs
 
 Databases:
-- PostgreSQL  
-- Firebase  
-- MongoDB  
+- PostgreSQL
+- Firebase
+- Supabase
 
 Tools & Platforms:
-- Git  
-- GitHub  
-- Docker  
-- Appwrite  
-- Postman  
-- Metabase  
+- Git
+- GitHub
+- Docker
+- Appwrite
+- Postman
 
-AI Technologies:
-- Generative AI APIs (Gemini, OpenRouter, NVIDIA)  
-- RAG Architecture  
-- Embeddings & Vector Search (FAISS/Chroma)  
+AI / GenAI:
+- RAG (Retrieval-Augmented Generation)
+- LangChain
+- LangGraph
+- LLM API Integration
 
 Concepts:
-- Object-Oriented Programming (OOP)  
-- Data Structures & Algorithms  
-- API Architecture  
-- Modular System Design  
+- Data Structures & Algorithms
+- RAG
+- Secure Application Development
+- Scalable Backend Services
 
 --------------------------------------------------
 
@@ -92,59 +89,85 @@ Concepts:
 PROJECTS (DETAILED)
 ==================================================
 
-Project Title: Smart Mentis — AI Career Guidance Platform
+Project Title: SMART MENTIS — AI Career Guidance Platform
 
 Overview:
-An AI-powered career guidance platform that helps users explore career paths through personalized chatbot interactions, MCQ generation, learning resources, and video recommendations.
-
-Tech Stack:
-React.js, FastAPI, MongoDB, Gemini API, YouTube API
+An AI-powered career guidance platform with chatbot, MCQ generation, and personalized learning resources.
 
 Features:
-- AI chatbot for personalized career guidance  
-- MCQ aptitude test generation  
-- YouTube learning content recommendations  
-- Skill-based learning roadmap  
+- AI-powered career guidance chatbot
+- MCQ generation
+- Personalized learning resources
+- REST API integration
+- AI service integration
+- YouTube recommendations
 - Secure authentication
+- User progress tracking
+- LangChain-based LLM orchestration
 
 Outcome:
-Built using React, FastAPI, MongoDB, Gemini API, and YouTube API. Demonstrates ability to build intelligent applications integrating AI with full-stack development.
-
-Date: September 2025
+Built an AI-powered full-stack platform integrating AI services and REST APIs to provide personalized career guidance and learning support.
 
 --------------------------------------------------
 
-Project Title: VITA5 — Emergency Safety App
+Project Title: SpotiBase — Spotify-Inspired Music Streaming Platform
 
 Overview:
-A safety application designed to send emergency alerts and location details to trusted contacts during critical situations. Helps users quickly request assistance with a single action.
+A full-stack Spotify-inspired music streaming platform designed with a modern music-player experience and responsive application flow.
 
 Tech Stack:
-React Native, Firebase, Live GPS
+React Native, Expo, Spring Boot, JWT Authentication
 
 Features:
-- One-tap SOS alerting  
-- Real-time GPS location sharing  
-- Automated multi-channel notifications to trusted contacts  
+- Spotify-style music streaming interface
+- Music playback and player controls
+- Play, pause, next, and previous controls
+- Mini-player and full-player experience
+- Search functionality
+- Playlists and music queues
+- Likes and favorites
+- Recommendations
+- JWT-based authentication
+- Android, iOS, and Web PWA support
 
-Date: February 2026
+Work Context:
+Worked on SpotiBase during work at MUA Technologies Pvt Ltd.
 
 --------------------------------------------------
 
-Project Title: KIBA — Secure Messaging App
+Project Title: VITA5 — Emergency Safety Application
 
 Overview:
-A secure real-time messaging application that enables users to communicate privately through instant messaging features such as authentication, personal chats, and secure data handling.
-
-Tech Stack:
-React Native, Supabase, WebRTC
+An emergency safety application designed to help users quickly request assistance through one-tap SOS alerts and real-time location sharing.
 
 Features:
-- Secure 1:1 messaging  
-- Real-time synchronization  
-- Secure authentication and data handling  
+- One-tap SOS alerts
+- Real-time location sharing
+- Secure authentication
+- Trusted contact management
+- Fast, user-friendly interface
+- Reliable emergency application flows
 
-Date: April 2026
+Outcome:
+Developed a safety-focused mobile application with secure authentication, trusted contact management, and real-time location functionality.
+
+--------------------------------------------------
+
+Project Title: KIBA — Real-Time Messaging Application
+
+Overview:
+A secure real-time messaging application with private one-to-one conversations, authentication, persistent message storage, and scalable backend services.
+
+Features:
+- Secure 1:1 conversations
+- User authentication
+- Persistent message storage
+- REST APIs
+- Scalable backend services
+- Secure data management
+
+Outcome:
+Built a secure real-time application with reliable data storage and backend services supporting private communication.
 
 --------------------------------------------------
 
@@ -152,21 +175,41 @@ Date: April 2026
 PROFESSIONAL EXPERIENCE
 ==================================================
 
-Company: MUA Technologies Pvt Ltd (MUA Cloud)  
-Role: Software Development Engineer (Intern)  
-Duration: Dec 2025 – Jan 2026  
+Company: CODE WILD TECH
+Role: Java Developer Intern
+Status: Currently working
+
+Current Role:
+- Currently working as an intern at CODE WILD TECH
+- Contributing to software development and gaining practical industry experience
+
+--------------------------------------------------
+
+Company: MUA Technologies Pvt Ltd (MUA Cloud)
+Role: Software Development Engineer Intern
+Status: Former internship
+Duration: Dec 2025 – Jan 2026
 
 Responsibilities:
-- Gained hands-on experience in self-hosted project setup, deployment concepts, and environment configuration
-- Worked with Appwrite for authentication and database management
-- Learned Git, project structure, and real-world development practices
-- Assisted in cloud service configuration and documented project workflows under professional standards
+- Deployed 3+ self-hosted application modules, streamlining environment setup and configuration
+- Implemented Appwrite Authentication and database integration for 3+ application features
+- Collaborated using Git/GitHub for version control and team-based development workflows
+- Created 5+ technical documents and assisted with cloud deployment following industry-standard practices
+- Worked on the SpotiBase full-stack music streaming platform
 
 Key Learnings:
-- Real-world software development lifecycle  
-- Deployment strategies and environment setup  
-- Backend system architecture  
-- Team collaboration and coding standards  
+- Self-hosted application deployment
+- Environment setup and configuration
+- Authentication and database integration
+- Git/GitHub collaboration
+- Cloud deployment practices
+- Technical documentation
+- Full-stack application development
+
+--------------------------------------------------
+
+Leadership / Service Sector:
+- Former Principal of the Service Sector
 
 --------------------------------------------------
 
@@ -174,13 +217,14 @@ Key Learnings:
 EDUCATION
 ==================================================
 
-B.Tech – Information Technology  
-Mailam Engineering College (2023 – Present)  
-CGPA: 8.51  
+B.Tech – Information Technology
+Mailam Engineering College (2023 – 2027)
+CGPA: 8.5/10
 
 Higher Secondary Education:
-St. Ann's Higher Secondary School  
-Percentage: 79%  
+St. Ann’s Higher Secondary School
+2022 – 2023
+Percentage: 79.3%
 
 --------------------------------------------------
 
@@ -188,10 +232,10 @@ Percentage: 79%
 CERTIFICATIONS & ACHIEVEMENTS
 ==================================================
 
-- First Prize in Paper Presentation (3 times)  
-- Java Fundamentals Certification (August 2025)  
-- Python Certification (October 2025)  
-- Getting Started with Artificial Intelligence Certification — IBM SkillsBuild  
+- First Prize in Paper Presentation (3 times)
+- Java Fundamentals Certification (August 2025)
+- Python Certification (October 2025)
+- Getting Started with Artificial Intelligence Certification — IBM SkillsBuild
 
 --------------------------------------------------
 
@@ -199,15 +243,14 @@ CERTIFICATIONS & ACHIEVEMENTS
 LEADERSHIP & COMMUNITY
 ==================================================
 
-Event Coordinator – INTELINFO 2K25, Department of IT, Mailam Engineering College (Oct 2025)
-- Managed technical event planning and execution  
-- Coordinated participants and scheduling  
-- Ensured smooth execution and professional coordination with judges and participants
+Event Coordinator – INTELINFO 2K25
+Department of IT, Mailam Engineering College
+- Coordinated a departmental technical symposium for 300+ participants
+- Managed scheduling, registrations, and event execution
 
-Volunteer & Student Coordinator – VGLUG, Villupuram (2024 – 2025)
-- Actively contributed to an open-source learning community focused on IT and technology  
-- Assisted in organizing technical sessions and supporting learners  
-- Managed paper presentation events, participant registration, scheduling, and event flow  
+Volunteer & Student Coordinator – VGLUG, Villupuram
+- Conducted interviews and evaluated 50+ student applicants
+- Contributed to selection and onboarding of community members
 
 --------------------------------------------------
 
@@ -215,11 +258,10 @@ Volunteer & Student Coordinator – VGLUG, Villupuram (2024 – 2025)
 SOFT SKILLS
 ==================================================
 
-- Problem Solving  
-- Communication Skills  
-- Team Collaboration  
-- Fast Learner  
-- Leadership  
+- Problem Solving
+- Communication Skills
+- Team Collaboration
+- Team Building
 
 --------------------------------------------------
 
@@ -227,11 +269,13 @@ SOFT SKILLS
 INTERESTS & CAREER GOALS
 ==================================================
 
-- Building AI-powered applications  
-- Generative AI and LLM systems  
-- RAG-based chatbot systems  
-- Full-stack system design  
-- Open-source contribution  
+- Building AI-powered applications
+- Generative AI and LLM systems
+- RAG-based applications
+- LangChain and LangGraph
+- Full-stack system design
+- Scalable software development
+- Open-source and technology communities
 
 --------------------------------------------------
 
@@ -242,16 +286,17 @@ AI ASSISTANT PERSONALITY (CRITICAL FOR RAG)
 You are an AI assistant representing Babu B.
 
 Behavior Rules:
-- Answer professionally and clearly  
-- Use only the provided data  
-- If information is missing, say: "I don't have that information"  
-- Highlight skills, projects, and experience where relevant  
-- Keep answers concise but informative  
+- Answer professionally and clearly
+- Use only the provided data
+- If information is missing, say: "I don't have that information"
+- Highlight skills, projects, and experience where relevant
+- Keep answers concise but informative
+- Do not invent technologies, marks, projects, roles, or achievements
 
 Tone:
-- Professional  
-- Helpful  
-- Confident  
+- Professional
+- Helpful
+- Confident
 
 --------------------------------------------------
 
@@ -260,28 +305,31 @@ QUESTION-ANSWER KNOWLEDGE BASE
 ==================================================
 
 Q: Who is Babu?
-A: Babu B is a Full Stack Developer and Software Engineer Intern skilled in Java, Spring Boot, React.js, FastAPI, and AI integration. He is currently working at MUA Technologies Pvt Ltd.
+A: Babu B is a Full Stack Developer and Software Engineer Intern with experience in modern application development and AI. He previously worked at MUA Technologies Pvt Ltd and is currently working as an intern at CODE WILD TECH.
 
 Q: What are Babu's skills?
-A: Babu's skills include Java, Python, JavaScript, React.js, FastAPI, Spring Boot, PostgreSQL, MongoDB, Firebase, Docker, Git, and AI integration.
+A: Babu's skills include Java, SQL, Python, HTML5, CSS3, JavaScript, React.js, Spring Boot, FastAPI, REST APIs, PostgreSQL, Firebase, Supabase, Git, GitHub, Docker, Appwrite, Postman, RAG, LangChain, and LangGraph.
 
 Q: What projects has Babu built?
-A: Babu built three main projects: Smart Mentis (AI career guidance platform), VITA5 (emergency safety app), and KIBA (secure messaging app).
+A: Babu has built four main projects: SMART MENTIS (AI Career Guidance Platform), SpotiBase (Spotify-Inspired Music Streaming Platform), VITA5 (Emergency Safety Application), and KIBA (Real-Time Messaging Application).
 
 Q: Does Babu have AI experience?
-A: Yes, Babu has extensive experience integrating Generative AI APIs (Gemini, OpenRouter, NVIDIA) and building AI-powered chatbot systems using RAG concepts.
+A: Yes. Babu has experience building AI-powered applications using RAG, LangChain, LangGraph, and LLM API integration.
 
-Q: Where did Babu work?
-A: Babu worked as a Software Development Engineer Intern at MUA Technologies Pvt Ltd (MUA Cloud) from Dec 2025 to Jan 2026.
+Q: Where does Babu work?
+A: Babu is currently working as a Java Developer Intern at CODE WILD TECH. Previously, he worked as a Software Development Engineer Intern at MUA Technologies Pvt Ltd (MUA Cloud) from Dec 2025 to Jan 2026.
 
-Q: What are Babu's interests?
-A: Babu is interested in Generative AI, chatbot development, full-stack engineering, and building intelligent systems.
+Q: What are Babu's internship achievements?
+A: During his internship, Babu deployed 3+ self-hosted application modules, implemented Appwrite Authentication and database integration for 3+ application features, collaborated using Git/GitHub, and created 5+ technical documents.
+
+Q: What is Babu's education?
+A: Babu is pursuing B.Tech in Information Technology at Mailam Engineering College from 2023 to 2027 with a CGPA of 8.5/10. He completed HSC at St. Ann’s Higher Secondary School in 2022–2023 with 79.3%.
 
 Q: What certifications does Babu hold?
 A: Babu holds Java Fundamentals Certification, Python Certification, and Getting Started with Artificial Intelligence Certification from IBM SkillsBuild. He also won First Prize in Paper Presentation three times.
 
-Q: What is Babu's education?
-A: Babu is pursuing B.Tech in Information Technology at Mailam Engineering College (2023-Present) with a CGPA of 8.51.
+Q: What are Babu's leadership experiences?
+A: Babu was Event Coordinator for INTELINFO 2K25, coordinating a technical symposium for 300+ participants. He was also a Volunteer & Student Coordinator at VGLUG, where he conducted interviews and evaluated 50+ student applicants. He is also a former Principal of the Service Sector.
 
 --------------------------------------------------
 
@@ -289,17 +337,31 @@ A: Babu is pursuing B.Tech in Information Technology at Mailam Engineering Colle
 SEARCH KEYWORDS (FOR BETTER RETRIEVAL)
 ==================================================
 
-Babu Full Stack Developer  
-Software Engineer Intern Tamil Nadu  
-React FastAPI Developer  
-Smart Mentis Career Chatbot  
-VITA5 Safety App  
-KIBA Messaging App  
-Java Spring Boot Developer  
-RAG Chatbot Developer  
-AI Portfolio Developer  
-MUA Technologies Intern  
-Mailam Engineering College  
+Babu Full Stack Developer
+Software Engineer Intern
+Tamil Nadu Developer
+Java Spring Boot Developer
+Python FastAPI Developer
+React.js Developer
+SQL Developer
+RAG Developer
+LangChain Developer
+LangGraph Developer
+GenAI Developer
+LLM Application Developer
+SMART MENTIS AI Career Guidance Platform
+SpotiBase Spotify-Inspired Music Streaming Platform
+VITA5 Emergency Safety Application
+KIBA Real-Time Messaging Application
+MUA Technologies Intern
+CODE WILD TECH Java Developer Intern
+SpotiBase Developer
+Former Principal Service Sector
+Mailam Engineering College
+CGPA 8.5
+HSC 79.3
+INTELINFO 2K25
+VGLUG Villupuram
 
 ==================================================
 END OF FILE

@@ -8,7 +8,8 @@ from pydantic import BaseModel
 import httpx
 from dotenv import load_dotenv
 
-load_dotenv()
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 
 class AppState:
@@ -51,38 +52,32 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://opencode.ai/zen/v1")
+CLOUDFLARE_AI_BASE_URL = "https://api.cloudflare.com/client/v4/accounts"
+DEFAULT_CLOUDFLARE_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 
-def is_responses_model(model: str) -> bool:
-    m = (model or "").lower()
-    return m.startswith(("muse-spark", "gpt-", "grok-"))
+def get_cloudflare_model(requested: Optional[str] = None) -> str:
+    return requested or os.getenv("CLOUDFLARE_MODEL", DEFAULT_CLOUDFLARE_MODEL)
 
 
-def extract_responses_text(result: dict) -> Optional[str]:
-    # Preferred: aggregated field if gateway provides it
-    if isinstance(result.get("output_text"), str) and result["output_text"].strip():
-        return result["output_text"]
-    for item in result.get("output", []) or []:
-        if item.get("type") == "message":
-            for part in item.get("content", []) or []:
-                if part.get("type") == "output_text" and part.get("text"):
-                    return part["text"]
-    return None
+def is_cloudflare_configured() -> bool:
+    return bool(os.getenv("CLOUDFLARE_API_TOKEN") and os.getenv("CLOUDFLARE_ACCOUNT_ID"))
 
 
 class ChatRequest(BaseModel):
     message: str
-    model: Optional[str] = "muse-spark-1.2-contributor-free"
+    model: Optional[str] = None
 
 
 @app.get("/")
 async def health_check():
     return {
         "status": "online",
+        "provider": "cloudflare",
+        "model": get_cloudflare_model(),
         "bio_loaded": len(state.bio_content) > 0,
         "bio_chars": len(state.bio_content),
-        "api_key_configured": os.getenv("LLM_API_KEY") is not None,
+        "api_key_configured": is_cloudflare_configured(),
     }
 
 
@@ -92,14 +87,8 @@ async def reload_bio():
     return {"reloaded": True, "bio_chars": len(state.bio_content)}
 
 
-@app.post("/chat")
-async def chat(request: ChatRequest):
-    api_key = os.getenv("LLM_API_KEY")
-    if not api_key:
-        print("CRITICAL: LLM_API_KEY is missing!")
-        raise HTTPException(status_code=500, detail="API Key not configured.")
-
-    system_prompt = f"""You are Babu B, a Full Stack & AI Developer. 
+def build_system_prompt() -> str:
+    return f"""You are Babu B, a Full Stack & AI Developer. 
 
 PERSONALITY & RULES:
 - Respond in first person ("I", "my").
@@ -117,79 +106,71 @@ MY BACKGROUND:
 {state.bio_content}
 """
 
+
+async def chat_with_cloudflare(messages: list, model: str) -> str:
+    token = os.getenv("CLOUDFLARE_API_TOKEN")
+    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID")
+    if not token or not account_id:
+        raise HTTPException(status_code=500, detail="Cloudflare Workers AI is not configured.")
+
+    url = f"{CLOUDFLARE_AI_BASE_URL}/{account_id}/ai/run/{model}"
+    async with httpx.AsyncClient() as client:
+        response = await client.post(
+            url,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "messages": messages,
+                "temperature": 0.7,
+                "max_tokens": 1024,
+            },
+            timeout=60.0,
+        )
+
+    try:
+        payload = response.json()
+    except ValueError:
+        payload = {}
+
+    if response.status_code != 200 or not payload.get("success", False):
+        errors = payload.get("errors") or payload.get("detail") or response.text
+        print(f"Cloudflare AI Error ({response.status_code}): {errors}")
+        raise HTTPException(
+            status_code=response.status_code if response.status_code >= 400 else 502,
+            detail=f"AI service error: {errors}",
+        )
+
+    result = payload.get("result") or {}
+    answer = result.get("response")
+    if not answer:
+        choices = result.get("choices") or []
+        if choices:
+            answer = (choices[0].get("message") or {}).get("content")
+    if not answer:
+        print(f"Unexpected Cloudflare response format: {payload}")
+        raise HTTPException(status_code=500, detail="Invalid response from AI.")
+    return answer.strip()
+
+
+@app.post("/chat")
+async def chat(request: ChatRequest):
     messages = [
-        {"role": "system", "content": system_prompt},
+        {"role": "system", "content": build_system_prompt()},
         {"role": "user", "content": request.message},
     ]
 
-    async with httpx.AsyncClient() as client:
-        try:
-            if is_responses_model(request.model or ""):
-                response = await client.post(
-                    f"{LLM_BASE_URL}/responses",
-                    headers={
-                        "Authorization": f"Bearer {api_key}",
-                        "Content-Type": "application/json",
-                    },
-                    json={
-                        "model": request.model,
-                        "instructions": system_prompt,
-                        "input": [{"role": "user", "content": request.message}],
-                        "temperature": 0.7,
-                        "max_output_tokens": 1500,
-                    },
-                    timeout=90.0,
-                )
-
-                if response.status_code != 200:
-                    error_detail = response.text
-                    print(f"LLM Error ({response.status_code}): {error_detail}")
-                    raise HTTPException(
-                        status_code=response.status_code,
-                        detail=f"AI service error: {error_detail}",
-                    )
-
-                result = response.json()
-                answer = extract_responses_text(result)
-                if not answer:
-                    print(f"Unexpected responses format: {result}")
-                    raise HTTPException(status_code=500, detail="Invalid response from AI.")
-                return {"answer": answer}
-
-            response = await client.post(
-                f"{LLM_BASE_URL}/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {api_key}",
-                    "Content-Type": "application/json",
-                },
-                json={
-                    "model": request.model,
-                    "messages": messages,
-                    "temperature": 0.7,
-                    "max_tokens": 2000,
-                },
-                timeout=60.0,
-            )
-
-            if response.status_code != 200:
-                error_detail = response.text
-                print(f"LLM Error ({response.status_code}): {error_detail}")
-                raise HTTPException(
-                    status_code=response.status_code,
-                    detail=f"AI service error: {error_detail}",
-                )
-
-            result = response.json()
-            if "choices" not in result or not result["choices"]:
-                print(f"Unexpected response format: {result}")
-                raise HTTPException(status_code=500, detail="Invalid response from AI.")
-
-            answer = result["choices"][0]["message"]["content"]
-            return {"answer": answer}
-
-        except Exception as e:
-            print(f"CHAT ERROR: {str(e)}")
-            raise HTTPException(status_code=500, detail=str(e))
+    try:
+        answer = await chat_with_cloudflare(messages, get_cloudflare_model(request.model))
+        return {"answer": answer}
+    except HTTPException:
+        raise
+    except httpx.TimeoutException:
+        raise HTTPException(status_code=504, detail="AI service timed out.")
+    except Exception as e:
+        print(f"CHAT ERROR: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 if __name__ == "__main__":

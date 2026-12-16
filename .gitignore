@@ -25,6 +25,8 @@ yarn-error.log*
 
 .worktrees/
 dist/
+__pycache__/
+.venv/
 _ul*
 nul
 tmp.txt

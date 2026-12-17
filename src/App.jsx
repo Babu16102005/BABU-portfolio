@@ -12,6 +12,8 @@ import Credentials from './components/Achievements/Achievements';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 import ChatBot from './components/ChatBot/ChatBot';
+import CommandRail from './components/Navbar/CommandRail';
+import SectorBand from './components/SectorBand/SectorBand';
 
 function App() {
   const [showLoader, setShowLoader] = useState(true);
@@ -36,12 +38,18 @@ function App() {
 
       <SmoothScroll>
         <div className="App" aria-hidden={showLoader ? 'true' : undefined} inert={showLoader ? true : undefined}>
+          <CommandRail />
           <main id="main-content">
             <Home />
+            <SectorBand to="about" />
             <About />
+            <SectorBand to="skills" />
             <Skills />
+            <SectorBand to="projects" />
             <Projects />
+            <SectorBand to="achievements" />
             <Credentials />
+            <SectorBand to="contact" />
             <Contact />
           </main>
           <Footer />

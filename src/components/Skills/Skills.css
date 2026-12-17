@@ -44,11 +44,11 @@
 
 .skills-marquee {
   position: relative;
-  width: 100vw;
+  width: calc(100vw - var(--spine-w, 0px));
   left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+  right: auto;
+  margin-left: calc(-50vw + var(--spine-w, 0px) / 2);
+  margin-right: 0;
   background: linear-gradient(135deg, rgba(0, 255, 255, 0.05) 0%, rgba(255, 0, 255, 0.05) 100%),
               rgba(255, 255, 255, 0.01);
   backdrop-filter: blur(20px);

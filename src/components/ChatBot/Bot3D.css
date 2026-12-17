@@ -1,0 +1,48 @@
+.bot3d {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    pointer-events: auto;
+}
+
+.bot3d__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* CSS fallback bot (no WebGL) */
+.bot3d-fallback {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.bot3d-fallback__body {
+    animation: bot3d-float 3.2s ease-in-out infinite;
+    transform-origin: 50px 60px;
+}
+
+.bot3d-fallback__eye {
+    transform-origin: center;
+    animation: bot3d-blink 4.2s infinite;
+}
+
+@keyframes bot3d-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3.5px); }
+}
+
+@keyframes bot3d-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bot3d-fallback__body,
+    .bot3d-fallback__eye {
+        animation: none;
+    }
+}

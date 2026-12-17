@@ -1,6 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 
 @font-face {
+  font-family: 'Syncopate';
+  src: url('/fonts/syncopate-font/syncopate-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Syncopate';
+  src: url('/fonts/syncopate-font/syncopate-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Star Renegades';
   src: url('/fonts/star-renegades-font/StarRenegades-JR9Va.ttf') format('truetype');
   font-weight: normal;

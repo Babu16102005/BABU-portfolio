@@ -1,6 +1,6 @@
 import React from 'react';
 import './Skills.css';
-import { DiJava, DiReact } from 'react-icons/di';
+import { DiPython, DiReact } from 'react-icons/di';
 import { FaBolt, FaLightbulb, FaGithub, FaBrain } from 'react-icons/fa';
 import {
   SiHtml5, SiCss3, SiJavascript, SiSpringboot, SiPostman, SiMetabase,
@@ -12,7 +12,7 @@ const skillItems = [
   { icon: <SiHtml5 />, label: 'HTML' },
   { icon: <SiCss3 />, label: 'CSS' },
   { icon: <SiJavascript />, label: 'JavaScript' },
-  { icon: <DiJava />, label: 'Java' },
+  { icon: <DiPython />, label: 'Python' },
   { icon: <DiReact />, label: 'React JS' },
   { icon: <SiSpringboot />, label: 'Spring Boot' },
   { icon: <FaGithub />, label: 'Git & GitHub' },

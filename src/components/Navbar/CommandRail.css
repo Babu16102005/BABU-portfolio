@@ -1,0 +1,968 @@
+/* ==========================================================================
+   COMMAND RAIL — the portfolio's fixed navigation instrument.
+   From 1100px up the navigation is no longer a top bar: it is the SECTOR
+   SPINE, a full-height control column fixed to the left edge, and the whole
+   page is framed to its right (--spine-w). Each sector is a flight-strip cell
+   with a rotated mono label; the active sector flips to a solid lime strip
+   with an arrow poking into the page, and the right edge carries the scroll
+   progress as a lime line with a diamond head.
+   Below 1100px the spine folds into a compact top bar (lime B cap, live sector
+   readout, arrow CTA, index toggle) and the full-screen SECTION INDEX drawer.
+   ========================================================================== */
+
+:root {
+  --spine-w: 0px;
+}
+
+.rail {
+  --rail-lime: #ccff00;
+  --rail-text: #f2f5f7;
+  --rail-dim: rgba(242, 245, 247, 0.66);
+  --rail-faint: rgba(242, 245, 247, 0.6);
+  --rail-hair: rgba(255, 255, 255, 0.12);
+  --rail-hair-strong: rgba(255, 255, 255, 0.24);
+  --rail-ink: #060800;
+  --rail-mono: 'Share Tech Mono', monospace;
+  --rail-display: 'Syncopate', 'Supercharge', sans-serif;
+  --rail-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  font-family: var(--rail-mono);
+  color: var(--rail-text);
+  pointer-events: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rail :where(a) {
+  text-decoration: none;
+  color: inherit;
+}
+
+.rail :where(a, button):focus-visible {
+  outline: 2px solid var(--rail-lime);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   DESKTOP — SECTOR SPINE
+   ========================================================================== */
+
+.spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--spine-w, 72px);
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, rgba(204, 255, 0, 0.06) 0%, rgba(204, 255, 0, 0) 20%),
+    repeating-linear-gradient(0deg, rgba(204, 255, 0, 0.035) 0 1px, transparent 1px 16px),
+    linear-gradient(180deg, #080b0c 0%, #05070a 52%, #07090a 100%);
+  border-right: 1px solid rgba(204, 255, 0, 0.24);
+  box-shadow: 16px 0 44px -22px rgba(0, 0, 0, 0.95);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* lime brand cap ---------------------------------------------------------- */
+
+.spine__cap {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  height: var(--spine-w, 72px);
+  background: var(--rail-lime);
+  color: var(--rail-ink);
+  font-family: var(--rail-display);
+  font-weight: 700;
+  font-size: calc(var(--spine-w, 72px) * 0.4);
+  line-height: 1;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  transition: background 0.25s ease;
+}
+
+.spine__cap span {
+  display: block;
+  transform: translate(-2px, -1px);
+}
+
+.spine__cap:hover {
+  background: #d9ff42;
+}
+
+.spine__cap:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--rail-ink);
+}
+
+/* sector strips ----------------------------------------------------------- */
+
+.spine__nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(0, 0, 0, 0.7);
+}
+
+.spine__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spine__cell {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.spine__cell:last-child {
+  border-bottom: none;
+}
+
+.spine__item {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 0;
+  color: rgba(236, 242, 228, 0.62);
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.spine__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--rail-lime);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.spine__num {
+  font-family: var(--rail-display);
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: rgba(204, 255, 0, 0.72);
+  transition: color 0.22s ease;
+}
+
+.spine__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(6.5px, 1.16vh, 11px);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.spine__item:focus-visible {
+  outline-offset: -3px;
+}
+
+.spine__item:hover {
+  background: rgba(204, 255, 0, 0.09);
+  color: #ecffb8;
+}
+
+.spine__item:hover::before {
+  opacity: 1;
+}
+
+.spine__item.is-active {
+  background: var(--rail-lime);
+  color: var(--rail-ink);
+}
+
+.spine__item.is-active .spine__num {
+  color: var(--rail-ink);
+}
+
+.spine__item.is-active::before {
+  opacity: 0;
+}
+
+/* the pointer that pokes out of the spine into the page */
+.spine__item.is-active::after {
+  content: '';
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  width: 12px;
+  height: 24px;
+  transform: translateY(-50%);
+  background: var(--rail-lime);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(2px 0 6px rgba(0, 0, 0, 0.55));
+}
+
+.spine__item.is-active:focus-visible {
+  outline-color: var(--rail-ink);
+  outline-offset: -4px;
+}
+
+/* foot: progress meter, clock, resume, talk ------------------------------- */
+
+.spine__foot {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(204, 255, 0, 0.2);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.spine__meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 0 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.spine__pct {
+  font-family: var(--rail-display);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--rail-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.spine__pct em {
+  font-style: normal;
+  font-size: 8px;
+  letter-spacing: 0;
+  color: var(--rail-lime);
+  margin-left: 1px;
+}
+
+.spine__meter-cap {
+  font-size: 7.5px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: rgba(242, 245, 247, 0.66);
+}
+
+.spine__clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 0 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.spine__clock-tag {
+  font-size: 7.5px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: rgba(204, 255, 0, 0.7);
+}
+
+.spine__clock-time {
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: rgba(242, 245, 247, 0.84);
+  font-variant-numeric: tabular-nums;
+}
+
+.spine__resume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: var(--rail-dim);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.spine__resume span {
+  color: var(--rail-lime);
+  transition: color 0.2s ease;
+}
+
+.spine__resume:hover {
+  color: var(--rail-text);
+  background: rgba(204, 255, 0, 0.08);
+}
+
+.spine__resume:hover span {
+  color: var(--rail-lime);
+}
+
+.spine__talk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 52px;
+  background: var(--rail-lime);
+  color: var(--rail-ink) !important;
+  font-family: var(--rail-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  transition: background 0.2s ease;
+}
+
+.spine__talk span {
+  font-family: var(--rail-mono);
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.25s var(--rail-ease);
+}
+
+.spine__talk:hover {
+  background: #d9ff42;
+}
+
+.spine__talk:hover span {
+  transform: translateX(3px);
+}
+
+.spine__talk:focus-visible {
+  outline-color: var(--rail-ink);
+  outline-offset: -5px;
+}
+
+/* vertical scroll progress on the page-facing edge ------------------------ */
+
+.spine__progress {
+  position: absolute;
+  top: calc(var(--spine-w, 72px) + 8px);
+  right: 7px;
+  bottom: 12px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.spine__progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--scroll-p, 0) * 100%);
+  background: var(--rail-lime);
+}
+
+.spine__progress-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--scroll-p, 0) * 100%);
+  width: 9px;
+  height: 9px;
+  background: var(--rail-lime);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 12px rgba(204, 255, 0, 0.75);
+}
+
+/* ==========================================================================
+   BELOW 1100px — compact top bar
+   ========================================================================== */
+
+.mbar {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 62px;
+  align-items: stretch;
+  background: rgba(6, 8, 11, 0.975);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(204, 255, 0, 0.22);
+  box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.95);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.mbar__cap {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  background: var(--rail-lime);
+  color: var(--rail-ink);
+  font-family: var(--rail-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%);
+}
+
+.mbar__cap span {
+  display: block;
+  transform: translate(-1px, -1px);
+}
+
+.mbar__cap:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--rail-ink);
+}
+
+.mbar__id {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 10px 0 13px;
+  margin-top: -1px;
+}
+
+.mbar__name {
+  font-family: var(--rail-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--rail-text);
+}
+
+.mbar__readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: rail-flip 0.42s var(--rail-ease);
+}
+
+.mbar__pulse {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  background: var(--rail-lime);
+  animation: rail-pulse 1.9s ease-in-out infinite;
+}
+
+.mbar__num {
+  color: var(--rail-lime);
+}
+
+.mbar__slash {
+  color: rgba(242, 245, 247, 0.56);
+}
+
+.mbar__sec {
+  color: rgba(242, 245, 247, 0.74);
+}
+
+.mbar__cta {
+  flex: 0 0 auto;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 40px;
+  margin-right: 8px;
+  background: var(--rail-lime);
+  color: var(--rail-ink) !important;
+  font-size: 17px;
+  line-height: 1;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  transition: background 0.2s ease;
+}
+
+.mbar__cta:hover {
+  background: #d9ff42;
+}
+
+.mbar__cta span {
+  display: block;
+  transition: transform 0.25s var(--rail-ease);
+}
+
+.mbar__cta:hover span {
+  transform: translateX(2px);
+}
+
+.mbar__toggle {
+  flex: 0 0 auto;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 40px;
+  margin-right: 10px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(204, 255, 0, 0.32);
+  color: var(--rail-lime);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.mbar__toggle:hover {
+  background: rgba(204, 255, 0, 0.1);
+  border-color: rgba(204, 255, 0, 0.6);
+}
+
+.mbar__toggle-glyph {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 12px;
+}
+
+.mbar__toggle-glyph i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.32s var(--rail-ease), opacity 0.2s ease;
+}
+
+.mbar__toggle-glyph i:first-child {
+  top: 2px;
+}
+
+.mbar__toggle-glyph i:last-child {
+  bottom: 2px;
+}
+
+.mbar__toggle.is-open .mbar__toggle-glyph i:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.mbar__toggle.is-open .mbar__toggle-glyph i:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.mbar__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.mbar__progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--scroll-p, 0) * 100%);
+  background: var(--rail-lime);
+}
+
+.mbar__progress-head {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--scroll-p, 0) * 100%);
+  width: 8px;
+  height: 8px;
+  background: var(--rail-lime);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 10px rgba(204, 255, 0, 0.7);
+}
+
+/* ==========================================================================
+   FULL-SCREEN SECTION INDEX (below 1100px)
+   ========================================================================== */
+
+/* the floating chatbot would sit on top of the drawer (z 1000) — park it */
+.chatbot-container {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+body.rail-index-open .chatbot-container {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.rail__index {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+  padding: 92px clamp(18px, 5vw, 44px) clamp(18px, 3vh, 28px);
+  background-color: #05060a;
+  background-image:
+    radial-gradient(90% 50% at 0% 0%, rgba(204, 255, 0, 0.06), transparent 62%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.016) 0 1px,
+      rgba(255, 255, 255, 0) 1px 8px
+    );
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.rail__index.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.45s ease, visibility 0s linear 0s;
+}
+
+.rail__index-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  color: var(--rail-faint);
+}
+
+.rail__index-kicker {
+  color: var(--rail-lime);
+}
+
+.rail__index-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rail-hair);
+}
+
+.rail__index-list li {
+  flex: 1 1 0;
+  display: flex;
+  max-height: 132px;
+  margin: 0 calc(clamp(18px, 5vw, 44px) * -1);
+  border-bottom: 1px solid var(--rail-hair);
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.35s ease, transform 0.55s var(--rail-ease);
+  transition-delay: 0ms;
+}
+
+.rail__index.is-open .rail__index-list li {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(90ms + var(--i) * 55ms);
+}
+
+.rail__index-list a {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 34px auto 1fr auto;
+  align-content: center;
+  align-items: baseline;
+  column-gap: 12px;
+  padding: clamp(13px, 2.2vh, 22px) clamp(18px, 5vw, 44px);
+  color: var(--rail-text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.rail__index-num {
+  grid-column: 1;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--rail-lime);
+  transition: color 0.25s ease;
+}
+
+.rail__index-label {
+  grid-column: 2;
+  font-family: var(--rail-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 7.4vw, 2.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: rgba(242, 245, 247, 0.82);
+  transition: color 0.25s ease;
+}
+
+.rail__index-sub {
+  grid-column: 3;
+  display: none;
+  overflow: hidden;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-align: right;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--rail-dim);
+  transition: color 0.25s ease;
+}
+
+.rail__index-arrow {
+  grid-column: 4;
+  font-size: 0.9rem;
+  color: var(--rail-lime);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: transform 0.35s var(--rail-ease), opacity 0.25s ease, color 0.25s ease;
+}
+
+.rail__index-list a.is-active {
+  background: rgba(204, 255, 0, 0.06);
+}
+
+.rail__index-list a.is-active .rail__index-label {
+  color: var(--rail-lime);
+}
+
+.rail__index-list a:hover,
+.rail__index-list a:focus-visible {
+  background: var(--rail-lime);
+  color: #060800;
+  outline: none;
+}
+
+.rail__index-list a:hover .rail__index-num,
+.rail__index-list a:focus-visible .rail__index-num,
+.rail__index-list a:hover .rail__index-label,
+.rail__index-list a:focus-visible .rail__index-label,
+.rail__index-list a:hover .rail__index-sub,
+.rail__index-list a:focus-visible .rail__index-sub,
+.rail__index-list a:hover .rail__index-arrow,
+.rail__index-list a:focus-visible .rail__index-arrow {
+  color: #060800;
+}
+
+.rail__index-list a:hover .rail__index-arrow,
+.rail__index-list a:focus-visible .rail__index-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rail__index-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 16px;
+  font-size: 0.63rem;
+  letter-spacing: 0.14em;
+  color: var(--rail-dim);
+}
+
+.rail__index-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail__pulse {
+  width: 6px;
+  height: 6px;
+  background: var(--rail-lime);
+  animation: rail-pulse 1.9s ease-in-out infinite;
+}
+
+.rail__index-resume {
+  color: var(--rail-text);
+  transition: color 0.25s ease;
+}
+
+.rail__index-resume span {
+  color: var(--rail-lime);
+}
+
+.rail__index-resume:hover {
+  color: var(--rail-lime);
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+
+@keyframes rail-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(204, 255, 0, 0.55);
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 0 4px rgba(204, 255, 0, 0);
+  }
+}
+
+@keyframes rail-flip {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1099px) {
+  .spine {
+    display: none;
+  }
+
+  .mbar {
+    display: flex;
+  }
+
+  .rail__index {
+    display: flex;
+  }
+}
+
+@media (min-width: 700px) {
+  .rail__index-sub {
+    display: block;
+  }
+}
+
+@media (max-width: 430px) {
+  .rail__index-list a {
+    grid-template-columns: 26px auto 1fr auto;
+    column-gap: 10px;
+  }
+
+  .mbar__cta {
+    width: 38px;
+    margin-right: 6px;
+  }
+
+  .mbar__toggle {
+    width: 42px;
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  .mbar__cta {
+    display: none;
+  }
+}
+
+/* very short desktop windows: drop the clock so the sector list keeps fitting */
+@media (min-width: 1100px) and (max-height: 760px) {
+  .spine__clock {
+    display: none;
+  }
+
+  .spine__meter {
+    padding: 6px 0 5px;
+  }
+
+  .spine__talk {
+    height: 44px;
+  }
+
+  .spine__resume {
+    height: 28px;
+  }
+}
+
+/* ultra-short desktop windows: drop the sector numbers so labels keep breathing */
+@media (min-width: 1100px) and (max-height: 580px) {
+  .spine__num {
+    display: none;
+  }
+
+  .spine__item {
+    gap: 0;
+    padding: 2px 0;
+  }
+
+  .spine__meter {
+    padding: 4px 0 3px;
+  }
+
+  .spine__meter-cap {
+    display: none;
+  }
+
+  .spine__talk {
+    height: 38px;
+  }
+
+  .spine__resume {
+    height: 24px;
+  }
+}
+
+/* ==========================================================================
+   PAGE FRAME — the spine owns the left gutter from 1100px up
+   ========================================================================== */
+
+@media (min-width: 1100px) {
+  :root {
+    --spine-w: 72px;
+  }
+
+  html {
+    scroll-padding-top: 8px;
+  }
+
+  .app-shell {
+    padding-left: var(--spine-w);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__pulse,
+  .mbar__pulse {
+    animation: none;
+  }
+
+  .mbar__readout {
+    animation: none;
+  }
+
+  .rail__index-list li {
+    transform: none;
+    transition-delay: 0ms !important;
+  }
+
+  .spine__talk span,
+  .mbar__cta span,
+  .mbar__toggle-glyph i {
+    transition: none;
+  }
+}

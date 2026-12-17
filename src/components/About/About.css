@@ -28,6 +28,40 @@
   max-width: 800px;
 }
 
+.about-text strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.about-link {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #ccff00;
+  padding-bottom: 1px;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-link::after {
+  content: ' ↗';
+  font-size: 0.75em;
+  color: #ccff00;
+  transition: color 0.2s ease;
+}
+
+.about-link:hover,
+.about-link:focus-visible {
+  color: #080808;
+  background-color: #ccff00;
+  box-shadow: 0 0 18px rgba(204, 255, 0, 0.55);
+  outline: none;
+}
+
+.about-link:hover::after,
+.about-link:focus-visible::after {
+  color: #080808;
+}
+
 @media (max-width: 768px) {
   .about-brutal {
     padding: 10vh 5vw;

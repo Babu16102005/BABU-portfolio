@@ -6,7 +6,7 @@ import { LiquidMetalButton } from '../ui/liquid-metal-button';
 
 const Home = () => {
   const handleDownload = () => {
-    window.open("https://drive.google.com/file/d/1HENyT3iG_IVpOaC4ZVNhLH0VSBmgQ5N_/view?usp=drive_link", "_blank");
+    window.open("https://drive.google.com/file/d/1tlJcANeT0l4APKkre1EJV6MULfBIEhLB/view?usp=drive_link", "_blank", "noopener,noreferrer");
   };
 
   return (

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './ChatBot.css';
+import Bot3D from './Bot3D';
 
 const API_URL = import.meta.env.DEV ? 'http://localhost:8000' : (import.meta.env.VITE_API_URL || 'https://babu-portfolio-gsp5.onrender.com');
 
@@ -102,29 +103,33 @@ const ChatBot = () => {
 
     return (
         <div className={`chatbot-container ${isOpen ? 'is-open' : ''}`}>
-            {/* Toggle Button */}
+            {/* Toggle Button — 3D bot */}
             <button
                 className="chatbot-toggle"
                 onClick={() => setIsOpen(!isOpen)}
-                aria-label="Toggle Chat"
+                aria-label={isOpen ? 'Close AI assistant' : 'Open AI assistant'}
+                aria-expanded={isOpen}
+                aria-controls="chatbot-window"
             >
-                {isOpen ? (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
-                ) : (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 8V4H8" />
-                        <rect width="16" height="12" x="4" y="8" rx="2" />
-                        <path d="M2 14h2" />
-                        <path d="M20 14h2" />
-                        <path d="M15 13v2" />
-                        <path d="M9 13v2" />
-                    </svg>
+                <Bot3D mode={isOpen ? (loading ? 'thinking' : 'open') : 'idle'} />
+                {!isOpen && (
+                    <span className="chatbot-hint" aria-hidden="true">Ask AI</span>
+                )}
+                {isOpen && (
+                    <span className="chatbot-close-chip" aria-hidden="true">
+                        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                            <path d="M2.6 2.6l6.8 6.8M9.4 2.6L2.6 9.4" />
+                        </svg>
+                    </span>
                 )}
             </button>
 
             {/* Chat Window */}
             <div
                 className="chatbot-window"
+                id="chatbot-window"
+                role="dialog"
+                aria-label="AI assistant"
                 onMouseEnter={() => window.lenis?.stop()}
                 onMouseLeave={() => window.lenis?.start()}
             >

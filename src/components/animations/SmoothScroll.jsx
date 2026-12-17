@@ -1,11 +1,14 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import Lenis from '@studio-freight/lenis';
 import './SmoothScroll.css';
 
 const SmoothScroll = ({ children }) => {
-  const scrollRef = useRef(null);
-
   useEffect(() => {
+    const reduce =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return undefined;
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -18,23 +21,25 @@ const SmoothScroll = ({ children }) => {
       infinite: false,
     });
 
+    let rafId;
     const raf = (time) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     };
 
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     // Make lenis globally available if needed by other components
     window.lenis = lenis;
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
       window.lenis = null;
     };
   }, []);
 
-  return <div ref={scrollRef} className="smooth-scroll-wrapper">{children}</div>;
+  return <div className="smooth-scroll-wrapper">{children}</div>;
 };
 
 export default SmoothScroll;
